@@ -52,7 +52,7 @@ export async function PATCH(req: Request) {
     const { id, ...body } = await req.json();
     if (!id) return NextResponse.json({ error: "ID obrigatório" }, { status: 400 });
     const data = sanitize(body);
-    if (data.password) data.password = await bcrypt.hash(data.password, 10);
+    if (data.password) { data.password = await bcrypt.hash(data.password, 10); data.senhaPropria = true; }
     const db = (await getClient()).db("eduplan");
     const result = await db.collection("users").updateOne(
       { _id: new ObjectId(id) },

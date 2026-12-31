@@ -29,9 +29,11 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    await requireRole(req, ["professor", "coordenador"]);
+    const user = await requireRole(req, ["professor", "coordenador"]);
     const body = await req.json();
     const data = sanitize(body);
+    // o professor só envia plano em nome próprio
+    if (user.tipo === "professor") { data.professorId = user.id; data.professorNome = user.nome; }
     if (!data.tema || !data.professorId) return NextResponse.json({ error: "Campos obrigatórios" }, { status: 400 });
     const db = (await getClient()).db("eduplan");
     data.createdAt = new Date();

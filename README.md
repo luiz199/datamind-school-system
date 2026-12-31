@@ -35,4 +35,12 @@ npm run dev
 
 Abra http://localhost:3000.
 
+### Criar o administrador
+
+Nenhum usuário vem pronto. Para criar o primeiro administrador, ou trocar a senha dele:
+
+```bash
+MONGODB_URI="..." ADMIN_EMAIL="voce@escola.com" ADMIN_SENHA="..." node scripts/criar-admin.mjs
+```
+
 <sub>As telas usam dados de exemplo.</sub>

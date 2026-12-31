@@ -5,9 +5,9 @@ import bcrypt from "bcryptjs";
 export async function POST(req: Request) {
   try {
     const { nome, email, password, tipo } = await req.json();
-    if (!nome || !email || !password || !tipo)
+    if (![nome, email, password, tipo].every((v) => typeof v === "string" && v))
       return NextResponse.json({ error: "Campos obrigatórios" }, { status: 400 });
-    if (tipo === "admin")
+    if (!["professor", "coordenador"].includes(tipo))
       return NextResponse.json({ error: "Tipo de usuário inválido" }, { status: 400 });
 
     const db = (await getClient()).db("eduplan");

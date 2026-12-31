@@ -18,10 +18,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-async function seedUsers() {
-  try { await fetch("/api/auth/seed", { method: "POST" }); } catch {}
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,7 +25,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     (async () => {
-      await seedUsers();
       const token = localStorage.getItem("eduplan_token");
       if (token) {
         try {

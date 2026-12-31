@@ -8,6 +8,10 @@ export interface AuthUser {
   tipo: "professor" | "coordenador" | "admin";
 }
 
+/** contas de demonstração antigas: a senha delas já foi pública, então só valem depois de receber uma senha própria */
+const DEMO = ["admin@eduplan.com", "coordenador@eduplan.com", "professor@eduplan.com"];
+export const contaBloqueada = (user: any) => DEMO.includes(user.email) && !user.senhaPropria;
+
 export async function requireAuth(req: Request): Promise<AuthUser> {
   const auth = req.headers.get("authorization");
   if (!auth || !auth.startsWith("Bearer ")) throw new Error("Não autorizado");
@@ -17,6 +21,7 @@ export async function requireAuth(req: Request): Promise<AuthUser> {
   if (!session) throw new Error("Sessão inválida");
   const user = await db.collection("users").findOne({ _id: new ObjectId(session.userId) });
   if (!user) throw new Error("Usuário não encontrado");
+  if (contaBloqueada(user)) throw new Error("Sessão inválida");
   return { id: user._id.toString(), nome: user.nome, email: user.email, tipo: user.tipo };
 }
 

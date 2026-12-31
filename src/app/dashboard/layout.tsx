@@ -113,7 +113,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         )}
       </AnimatePresence>
 
-      <aside className={`fixed top-0 left-0 h-full w-64 bg-white dark:bg-[#16161f] border-r border-[#e0d8cc]/50 dark:border-[#2a2a3e]/50 z-50 shadow-2xl shadow-black/5 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside className={`fixed top-0 left-0 h-full w-64 bg-white dark:bg-[#16161f] border-r border-[#e0d8cc]/50 dark:border-[#2a2a3e]/50 z-50 shadow-2xl shadow-black/5 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="p-5 border-b border-[#e0d8cc]/50 dark:border-[#2a2a3e]/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#1a1a2e] dark:bg-[#e8e4de] flex items-center justify-center">
